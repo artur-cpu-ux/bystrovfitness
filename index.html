@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Тренер | Преміум фітнес-супровід</title>
+    <meta
+      name="description"
+      content="Елегантне портфоліо персонального тренера: послуги, досягнення, трансформації клієнтів і контакти."
+    />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #000000;             
+        --muted: #666666;           
+        --paper: #ffffff;           
+        --ivory: #000000;           
+        --champagne: #000000;       
+        --bronze: #333333;          
+        --charcoal: #f5f5f5;        
+        --clay: #9f604a;
+        --sage: #78806b;
+        --line: rgba(0, 0, 0, 0.08); 
+        --shadow: 0 15px 50px rgba(0, 0, 0, 0.05);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.55;
+        overflow-x: hidden;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: fixed;
+        inset: 18px 0 auto;
+        z-index: 20;
+        pointer-events: none;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 12px 14px 12px 20px;
+        color: #ffffff;
+        background: rgba(0, 0, 0, 0.9); 
+        border: 1px solid rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        pointer-events: auto;
+        position: relative;
+      }
+
+      .progress-container {
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: var(--paper);
+        transition: width 0.1s linear;
+      }
+
+      .brand {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0;
+        white-space: nowrap;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #aaaaaa;
+      }
+
+      .nav-links a {
+        transition: color 0.25s ease;
+      }
+
+      .nav-links a:hover {
+        color: #ffffff;
+      }
+
+      .magnetic-wrap {
+        display: inline-flex;
+        will-change: transform;
+      }
+
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 18px;
+        border: 1px solid #ffffff;
+        background: #ffffff;
+        color: #000000;
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        transition: background 0.25s ease, color 0.25s ease, transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        will-change: transform;
+      }
+
+      .nav-cta:hover {
+        background: transparent;
+        color: #ffffff;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 24px;
+        border: 1px solid #000000;
+        background: #000000;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        box-shadow: var(--shadow);
+        transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        will-change: transform;
+      }
+
+      .btn:hover {
+        background: transparent;
+        color: #000000;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        color: #ffffff; 
+        isolation: isolate;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background:
+          linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.2)),
+          url("assets/hero-trainer.jpg") center 34% / cover;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: 28vh;
+        z-index: -1;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0), var(--paper));
+      }
+
+      .hero-inner {
+        padding: 140px 0 60px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 18px;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .hero .eyebrow {
+        color: #ffffff;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 44px;
+        height: 1px;
+        background: currentColor;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        line-height: 1.15;
+        letter-spacing: 0;
+        color: var(--ink);
+      }
+
+      .hero h1 {
+        color: #ffffff;
+      }
+
+      h1 {
+        max-width: 890px;
+        font-size: clamp(34px, 6.5vw, 96px);
+      }
+
+      .lead {
+        max-width: 620px;
+        margin: 24px 0 34px;
+        color: var(--muted);
+        font-size: clamp(16px, 2vw, 22px);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 40px;
+        position: relative;
+        z-index: 5;
+      }
+
+      .btn.secondary {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.3);
+        box-shadow: none;
+        transition: background 0.25s ease, color 0.25s ease, transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
+      .btn.secondary:hover {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      section {
+        padding: 120px 0;
+      }
+
+      /* Виправлено: Блоки тепер завжди видимі, без ризику збоїв JavaScript */
+      .fade-in-section {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .reveal-cascade {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.7fr);
+        gap: 40px;
+        align-items: end;
+        margin-bottom: 64px;
+      }
+
+      h2 {
+        font-size: clamp(32px, 5vw, 72px);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 0.88fr 1.12fr;
+        gap: 64px;
+        align-items: center;
+      }
+
+      .about-visual {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .about-photos-title {
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin: 0 0 4px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .about-photos-title::after {
+        content: "";
+        flex-grow: 1;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .about-photos-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .about-tile {
+        position: relative;
+        overflow: hidden;
+        margin: 0;
+        background: #f5f5f5;
+        aspect-ratio: 3 / 4;
+      }
+
+      .about-tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: contrast(1.08) saturate(0.9); 
+      }
+
+      .about-text {
+        padding: 20px 0;
+      }
+
+      .about-text p {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-size: clamp(18px, 2vw, 21px);
+        line-height: 1.65;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .shot {
+        position: relative;
+        min-height: 440px;
+        overflow: hidden;
+        background: #f5f5f5;
+        border: 1px solid var(--line);
+      }
+
+      .shot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: contrast(1.05) saturate(0.95);
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .shot:hover img {
+        transform: scale(1.03);
+      }
+
+      .services {
+        background: #ffffff;
+        color: var(--ink);
+        border-top: 1px solid var(--line);
+      }
+
+      .results-head {
+        display: block;
+        text-align: center;
+      }
+
+      .services-intro-head {
+        display: block;
+        text-align: center;
+        margin-bottom: 24px;
+      }
+
+      .services-global-note {
+        max-width: 820px;
+        margin: 0 auto 64px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+        max-width: 1140px;
+        margin: 0 auto;
+      }
+
+      .price span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      .service {
+        display: flex;
+        min-height: 440px;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 42px 36px;
+        border: 1px solid var(--line);
+        background: var(--charcoal);
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s ease;
+      }
+
+      .service:hover {
+        transform: translateY(-6px);
+        border-color: #000000;
+      }
+
+      .service h3 {
+        font-size: 28px;
+      }
+
+      .price {
+        margin: 22px 0;
+        color: #000000;
+        font-size: 32px;
+        font-weight: 800;
+      }
+
+      .service ul {
+        display: grid;
+        gap: 12px;
+        margin: 0 0 24px;
+        padding: 0;
+        color: var(--muted);
+        list-style: none;
+      }
+
+      .service li {
+        padding-top: 12px;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .contact {
+        padding-bottom: 120px;
+      }
+
+      .contact-panel {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 40px;
+        background: var(--charcoal);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+
+      .contact-content {
+        width: 100%;
+        max-width: 520px;
+      }
+
+      .contact-content .eyebrow {
+        justify-content: center;
+        margin-bottom: 22px;
+      }
+
+      .contact-content h2 {
+        font-size: clamp(36px, 5vw, 66px);
+        text-align: center;
+      }
+
+      .contact-list {
+        display: grid;
+        gap: 14px;
+        margin-top: 34px;
+      }
+
+      .contact-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        min-height: 62px;
+        padding: 0 24px;
+        border: 1px solid var(--line);
+        background: #ffffff;
+        color: #000000;
+        font-weight: 800;
+        transition: border-color 0.3s ease, transform 0.3s ease;
+      }
+
+      .contact-link:hover {
+        border-color: #000000;
+        transform: translateX(4px);
+      }
+
+      .contact-link span {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      footer {
+        padding: 40px 0 60px;
+        color: var(--muted);
+        font-size: 13px;
+        border-top: 1px solid var(--line);
+      }
+
+      /* ==========================================================================
+         Мобільні стилі (Адаптивність)
+         ========================================================================== */
+      @media (max-width: 940px) {
+        .nav {
+          align-items: center; 
+          padding: 10px 16px;
+        }
+
+        .nav-links {
+          display: none; 
+        }
+
+        section {
+          padding: 80px 0;
+        }
+
+        .section-head,
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .about-visual {
+          grid-row: 2; 
+        }
+
+        .gallery {
+          grid-template-columns: repeat(2, 1fr); 
+          gap: 16px;
+        }
+
+        .service-grid {
+          grid-template-columns: 1fr;
+          max-width: 600px;
+          gap: 24px;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .shell {
+          width: min(100% - 32px, 1180px); 
+        }
+
+        .topbar {
+          inset: 12px 0 auto;
+        }
+
+        .brand {
+          font-size: 18px;
+        }
+
+        .nav-cta {
+          min-height: 40px;
+          padding: 0 14px;
+          font-size: 12px;
+        }
+
+        .hero-inner {
+          padding: 130px 0 40px;
+        }
+
+        h1 {
+          font-size: clamp(32px, 8vw, 46px); 
+        }
+
+        .hero-actions {
+          margin-top: 30px;
+          flex-direction: column; 
+          width: 100%;
+        }
+
+        .hero-actions .magnetic-wrap,
+        .hero-actions .btn {
+          width: 100%; 
+        }
+
+        .about-photos-grid {
+          grid-template-columns: repeat(3, 1fr); 
+          gap: 8px;
+        }
+
+        .shot {
+          min-height: 240px; 
+        }
+
+        .contact-panel {
+          padding: 40px 20px; 
+        }
+
+        .contact-link {
+          flex-direction: column; 
+          align-items: flex-start;
+          justify-content: center;
+          gap: 4px;
+          padding: 14px 20px;
+          min-height: auto;
+        }
+
+        .contact-link span {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav shell" aria-label="Головна навігація">
+        <a class="brand" href="#top">Бистров Артур</a>
+        <div class="nav-links">
+          <a href="#about">Про мене</a>
+          <a href="#results">Результати</a>
+          <a href="#services">Послуги</a>
+          <a href="#contacts">Контакти</a>
+        </div>
+        <div class="magnetic-wrap">
+          <a class="nav-cta js-magnetic" href="#contacts">Записатися</a>
+        </div>
+        
+        <div class="progress-container">
+          <div class="progress-bar" id="myProgressBar"></div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="Преміум супровід тренера">
+        <div class="hero-inner shell">
+          <p class="eyebrow">Персональний та онлайн тренер</p>
+          <h1>Тренер з бодибілдингу, фітнесу та пауерліфтингу.</h1>
+          <div class="hero-actions">
+            <div class="magnetic-wrap">
+              <a class="btn js-magnetic" href="#services">Обрати формат</a>
+            </div>
+            <div class="magnetic-wrap">
+              <a class="btn secondary js-magnetic" href="#results">Дивитися результати</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="shell fade-in-section">
+        <div class="about-grid">
+          <div class="about-visual reveal-cascade">
+            <h3 class="about-photos-title">Особистий приклад форми</h3>
+            <div class="about-photos-grid" aria-label="Фото тренера та спортивний досвід">
+              <figure class="about-tile">
+                <img src="assets/about-1.jpg" alt="Форма персонального тренера у залі" />
+              </figure>
+              <figure class="about-tile">
+                <img src="assets/about-4.jpg" alt="Тренер супроводжує спортсмена на змаганнях" />
+              </figure>
+              <figure class="about-tile">
+                <img src="assets/about-5.jpg" alt="Змагальний супровід у силовому спорті" />
+              </figure>
+            </div>
+          </div>
+          <div class="about-text reveal-cascade">
+            <p class="eyebrow">Про мене</p>
+            <p>
+              Персональний онлайн-супровід: постійний зв'язок, тренування, харчування, контроль прогресу та здоров'я, підлаштування плану під Ваші обставини, підготовка до змагань, постійна дружня підтримка та атмосфера під час співпраці.
+            </p>
+            <p>
+              Декілька років в пауерліфтингу, перехід в бодібілдинг, готую до змагань в обох видах спорту.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="shell fade-in-section">
+        <div class="section-head results-head reveal-cascade">
+          <h2>Результати клієнтів</h2>
+        </div>
+        <div class="gallery reveal-cascade">
+          <div class="shot"><img src="assets/client-1.jpg" alt="Результати" /></div>
+          <div class="shot"><img src="assets/client-2.jpg" alt="Результати" /></div>
+          <div class="shot"><img src="assets/client-3.jpg" alt="Результати" /></div>
+          <div class="shot"><img src="assets/client-4.jpg" alt="Результати" /></div>
+          <div class="shot"><img src="assets/client-5.jpg" alt="Результати" /></div>
+          <div class="shot"><img src="assets/client-6.jpg" alt="Результати" /></div>
+          <div class="shot"><img src="photo_2026-06-07_18-55-54.jpg" alt="Результати" /></div>
+          <div class="shot"><img src="photo_2026-06-07_18-55-55.jpg" alt="Результати" /></div>
+          <div class="shot"><img src="photo_2026-06-07_18-55-57.jpg" alt="Результати" /></div>
+        </div>
+      </section>
+
+      <section id="services" class="services fade-in-section">
+        <div class="shell">
+          <div class="services-intro-head reveal-cascade">
+            <h2>Формати роботи</h2>
+          </div>
+          <p class="services-global-note reveal-cascade">
+            Всі плани складаються індивідуально під Вас: під Ваш робочий графік, спосіб життя,
+            харчові вподобання та непереносимість. Також враховуються всі питання по здоров'ю,
+            якщо вони присутні.
+          </p>
+          
+          <div class="service-grid">
+            <article class="service reveal-cascade">
+              <div>
+                <h3>Бодібілдинг</h3>
+                <div class="price">65$ на місяць <span>(по актуальному курсу)</span></div>
+                <ul>
+                  <li>Програма тренувань</li>
+                  <li>План харчування</li>
+                  <li>Постійний зв'язок зі мною</li>
+                  <li>Відео з правильною технікою виконання вправ та перевірка</li>
+                  <li>Щотижневий check-in: звіт по формі, заміри тіла, фото форми</li>
+                  <li>Зміни по раціону та тренуваннях при потребі</li>
+                  <li>Чек-ап здоров'я: розбір аналізів та БАДи</li>
+                  <li>Ведення по фармакології / курсу при потребі</li>
+                </ul>
+              </div>
+              <div class="magnetic-wrap" style="width: 100%;">
+                <a class="btn js-magnetic" href="#contacts" style="width: 100%;">Записатися</a>
+              </div>
+            </article>
+
+            <article class="service reveal-cascade">
+              <div>
+                <h3>Пауерліфтинг</h3>
+                <div class="price">50$ на місяць <span>(по актуальному курсу)</span></div>
+                <ul>
+                  <li>Програма тренувань</li>
+                  <li>План харчування</li>
+                  <li>Постійний зв'язок зі мною</li>
+                  <li>Відео з правильною технікою виконання вправ та перевірка</li>
+                  <li>Зміни по раціону та тренуваннях при потребі</li>
+                  <li>Чек-ап здоров'я: розбір аналізів та БАДи</li>
+                  <li>Ведення по фармакології / курсу при потребі</li>
+                </ul>
+              </div>
+              <div class="magnetic-wrap" style="width: 100%;">
+                <a class="btn js-magnetic" href="#contacts" style="width: 100%;">Записатися</a>
+              </div>
+            </article>
+
+            <article class="service reveal-cascade">
+              <div>
+                <h3>Індивідуальний план</h3>
+                <div class="price">25$ на місяць <span>(по актуальному курсу)</span></div>
+                <ul>
+                  <li>Індивідуальний план тренувань / харчування</li>
+                  <li>Акцент на твої цілі: схуднення, набір м'язової маси, рекомпозиція, покращення форми та витривалості</li>
+                  <li>Підбір вправ під твій рівень та прогресія навантажень</li>
+                  <li>Індивідуальний розрахунок БЖВ</li>
+                  <li>Враховую твої побажання, улюблені та небажані продукти</li>
+                  <li>Підлаштовую під твій розпорядок дня, без жорстких дієт</li>
+                </ul>
+              </div>
+              <div class="magnetic-wrap" style="width: 100%;">
+                <a class="btn js-magnetic" href="#contacts" style="width: 100%;">Записатися</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacts" class="contact shell fade-in-section">
+        <div class="contact-panel reveal-cascade">
+          <div class="contact-content">
+            <p class="eyebrow">Контакти</p>
+            <div class="contact-list">
+              <a class="contact-link" target="_blank" rel="noopener" href="https://www.instagram.com/arturrwx?igsh=MW42OHR3YWRlbnkzZg%3D%3D&amp;utm_source=qr">
+                Instagram <span>@arturrwx</span>
+              </a>
+              <a class="contact-link" target="_blank" rel="noopener" href="https://t.me/Arturrwx">
+                Telegram <span>@Arturrwx</span>
+              </a>
+              <a class="contact-link" href="mailto:workartur11@gmail.com">
+                Email <span>workartur11@gmail.com</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell">
+        © 2026 Бистров Артур. Персональний тренер.
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Магнітний ефект працюватиме лише на ПК при наведенні мишки
+        const magneticElements = document.querySelectorAll('.js-magnetic');
+        if (window.matchMedia("(pointer: fine)").matches) {
+          magneticElements.forEach((el) => {
+            const wrap = el.parentElement;
+            wrap.addEventListener('mousemove', function (e) {
+              const boundBox = wrap.getBoundingClientRect();
+              const mouseX = e.clientX - boundBox.left - boundBox.width / 2;
+              const mouseY = e.clientY - boundBox.top - boundBox.height / 2;
+              el.style.transform = `translate(${mouseX * 0.35}px, ${mouseY * 0.35}px)`;
+            });
+            wrap.addEventListener('mouseleave', function () {
+              el.style.transform = 'translate(0px, 0px)';
+            });
+          });
+        }
+
+        // Прогрес-бар
+        const progressBar = document.getElementById("myProgressBar");
+        window.addEventListener("scroll", function () {
+          const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+          const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          if (height > 0) {
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
